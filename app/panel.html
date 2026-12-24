@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reelink · PotPlayer for Discord</title>
+<link rel="icon" href="/reel.svg">
+<link rel="stylesheet" href="/panel.css">
+<script src="/panel.js" defer></script>
+</head>
+<body>
+<header><div class="nav wrap"><div class="brand"><img src="/reel.svg" alt="">Reelink</div>
+<span class="byline">PotPlayer for Discord</span>
+<button id="quit" class="plain"><svg viewBox="0 0 24 24"><path d="M12 3v9m-5-7a9 9 0 1 0 10 0"/></svg>Quit app</button>
+</div></header>
+<main class="wrap">
+<div id="error" role="alert" hidden></div>
+<div class="title"><div><h1>Rich Presence</h1><div class="status"><i id="led"></i><span id="status" role="status">Connecting to Reelink…</span></div></div>
+<label class="master"><span id="sharelabel">Share activity</span><input type="checkbox" id="enabled" role="switch" disabled></label></div>
+<div class="grid">
+<div class="column">
+<section>
+<div class="heading"><h2>Discord setup</h2><button id="change" class="link" hidden>Change ID</button></div>
+<div id="saved" hidden></div>
+<form id="connect">
+<ol><li>Open the <a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">Developer Portal ↗</a> and select <b>New Application</b>.</li>
+<li>Name it <b>PotPlayer</b>. You can upload the included <b>avatar.png</b> as its icon.</li>
+<li>Copy the <b>Application ID</b> from General Information. Keep Discord desktop open.</li></ol>
+<label for="client_id" class="field">Application ID</label>
+<input id="client_id" placeholder="Paste the numeric ID" maxlength="20" inputmode="numeric" autocomplete="off" required pattern="[0-9]{17,20}">
+<div class="hint">Only the public ID. No token or password needed.</div>
+<button id="start" class="primary" type="submit">Save &amp; start sharing <span>→</span></button>
+<button type="button" id="cancelid" class="plain" hidden>Cancel</button>
+</form>
+</section>
+<section>
+<h2>Display settings</h2>
+<div id="options">
+<label><span>Cinema style ✦<small>Compact episodes, play badges and paused progress.</small></span><input role="switch" type="checkbox" id="cinema"></label>
+<label id="badgeOption"><span>Use uploaded blue badges<small>Leave off for automatic icons. Turn on only after uploading the two PNGs from app/badges to your Discord app.</small></span><input role="switch" type="checkbox" id="blue_badges"></label>
+<label><span>Look up artwork &amp; titles<small>Search Cinemeta and TVmaze by title.</small></span><input role="switch" type="checkbox" id="online"></label>
+<label><span>Show playback progress</span><input role="switch" type="checkbox" id="progress"></label>
+<label><span>Show episode names<small>Season and episode numbers stay visible.</small></span><input role="switch" type="checkbox" id="episode_names"></label>
+<label><span>Hide when paused</span><input role="switch" type="checkbox" id="hide_paused"></label>
+<label><span>Only share matched titles<small id="matchhint">Hide unrecognized files until you correct them.</small></span><input role="switch" type="checkbox" id="matched_only"></label>
+</div>
+</section>
+</div>
+<div class="column">
+<section id="preview">
+<div class="heading"><h2>Discord preview</h2><div class="tabs" id="tabs"><button id="film" class="chosen">Movie</button><button id="tv">Series</button></div><button class="link" id="edit" hidden>Edit title</button></div>
+<div class="stage" id="stage">
+<div class="card">
+<div class="watch"><span class="tiny">▶</span>Watching Pot Player <span class="dots">•••</span></div>
+<div class="details">
+<div class="sleeve"><div id="poster" class="poster"><div id="print"><i></i><b id="printTitle">ORBIT</b></div><img id="cover" alt="" hidden></div><img id="badge" alt="" hidden></div>
+<div class="copy"><strong id="details">Orbit (2025)</strong><div id="subtitle">Movie</div>
+<div class="time" id="time"><span id="elapsed">25:43</span><div class="bar"><div id="fill"></div></div><span id="total">01:47:53</span></div></div>
+</div></div></div>
+<div class="meta"><button class="link" id="demoPause">Pause preview</button><span id="note">Example only · Play a video to see your title.</span><span id="source"></span></div>
+<form id="editor" hidden>
+<div class="heading"><h3>Correct this video</h3><button class="link" type="button" id="cancel">Cancel</button></div>
+<label>Movie or series title<input id="name" required maxlength="100"></label>
+<div class="numbers"><label>Year<input id="year" type="number" min="1800" max="2199"></label><label>Season<input id="season" type="number" min="0" max="999"></label><label>Episode<input id="episode" type="number" min="0" max="9999"></label></div>
+<label>Public cover URL (optional)<input id="art" type="url" placeholder="https://…" maxlength="256"></label>
+<p class="hint">Leave season and episode blank for a movie. Corrections last until the video changes.</p>
+<div class="actions"><button type="submit" class="primary">Apply</button><button type="button" id="reset" class="plain">Use detection</button></div>
+</form>
+</section>
+<section class="help">
+<h2>How it works</h2>
+<p>Play a movie or episode in PotPlayer. Reelink reads the filename and playback position, then updates Discord as you watch.</p>
+<p>Close this tab to keep sharing in the background. Open the yellow tray icon to return, or right-click it to stop sharing.</p>
+<details><summary>What gets shared?</summary>
+<p>While sharing, online lookup sends the parsed title and episode numbers to the catalog services. Discord receives the display text, optional image link and timing. Video files and full paths stay on your PC.</p><p>Personal files can look like movies. Use matched titles only, or turn sharing off before opening private videos.</p></details>
+<details><summary>How do I use the blue badges?</summary><p>Automatic icons work with a poster. For the blue preview icons, open your application in the Discord Developer Portal, then upload both files in app/badges to Rich Presence Art Assets. Keep the names reelink_play and reelink_pause. Once saved, turn on Use uploaded blue badges.</p></details>
+<details><summary>Nothing on my profile?</summary>
+<p>Use Discord desktop and enable activity sharing in User Settings → Activity Privacy. Check your online status, the numeric ID and PotPlayer’s title bar. Run all three apps normally as the same Windows user.</p></details>
+</section>
+</div>
+</div>
+<footer>Automatic badges by <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · Movie data by <a href="https://www.stremio.com/" target="_blank" rel="noopener noreferrer">Cinemeta</a> · TV data by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA</a>)</footer>
+</main>
+</body></html>

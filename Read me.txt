@@ -1,0 +1,150 @@
+REELINK   /   PotPlayer Rich Presence for Discord
+Windows 10 or 11, x64     •     Version 1.2
+
+UPDATING FROM 1.1
+
+Right-click the yellow tray icon and quit Reelink. Extract this ZIP over
+the existing Reelink folder and replace matching files. Keep any existing
+runtime folder. Open Start.cmd. Your ID and switches are read from your
+existing settings file. If you use a new folder, update your startup shortcut.
+
+CINEMA STYLE
+
+Cinema style is on by default. Switch it off for the original layout.
+With no video playing, choose Series and Pause preview to try both views
+without advertising a sample activity on Discord.
+
+Playing    FROM                       S02E10 ✦ Once Upon a Time...
+Paused     FROM · S02E10              Paused at 18:24 ✦ 32%
+Movie      Zootopia 2 (2025)          Movie ✦ 1h 47m
+
+Show playback progress controls the live timestamps, paused time and
+percentage, and movie runtime. Hide when paused still takes priority.
+The display name of your Discord application is unchanged.
+
+When a poster is available, the default play and pause icons load from
+Twemoji via jsDelivr. The blue circles in the dashboard are the optional
+custom icons. To use them in Discord, open your existing Discord application
+and upload BOTH PNGs in app/badges as Rich Presence Art Assets. Keep the
+keys reelink_play and reelink_pause. Save, then enable Use uploaded blue
+badges in Reelink. For automatic icons, leave this switch off. Discord
+controls how badges, backgrounds, timers and progress bars are displayed.
+
+GET STARTED
+
+1. Extract the entire ZIP to a folder you can write to. Open Start.cmd.
+   Start looks for a portable runtime and installed Python 3.10 or later.
+   If neither is available, Windows curl downloads a portable Python ZIP
+   from python.org. The launcher verifies its SHA-256 checksum before
+   extracting it into the Reelink folder. No pip or admin rights needed.
+   If you got ResponseStatusLine in v1.0, use the new Start.cmd here.
+   You can keep your original settings. No old files need to be copied.
+
+   OFFLINE SETUP OR FAILED DOWNLOAD
+   Download the following file in a browser, even on a different PC.
+   https://www.python.org/ftp/python/3.13.12/python-3.13.12-embed-amd64.zip
+   Save the original ZIP beside Start.cmd and keep its exact filename.
+   Leave the Python ZIP compressed. Double-click Start.cmd again.
+   The launcher verifies and extracts it without a network request.
+
+2. Open the Discord desktop app. In a browser, go to
+   https://discord.com/developers/applications
+   Choose New Application and name it PotPlayer. This name supplies the
+   header in Discord. To set a player icon, upload the included avatar.png
+   in General Information and save changes. This icon is optional.
+   Copy the numeric Application ID. No bot, token or client secret is needed.
+
+3. Paste the Application ID into the local Reelink dashboard.
+   Review the switches, then click Save & start sharing.
+   In Discord, enable sharing of your activity under Activity Privacy.
+   Start a video in PotPlayer. The first poster may take several seconds.
+
+4. You can close the dashboard tab. Click the yellow tray icon to reopen it
+   or right-click the icon to stop sharing or quit. Running Start.cmd again
+   reopens the dashboard. Closing Reelink clears its activity. Your sharing
+   preference is saved for next launch.
+
+Optional Windows startup
+   After first launch, open Windows startup.cmd and choose 1 to add a
+   shortcut to your own Startup folder. Choose 2 to undo. Sign-in launches
+   the tray app quietly using your saved sharing preference. If you move
+   this folder, create the shortcut again.
+
+GET THE RIGHT TITLE
+
+   Zootopia.2.2025.1080p.mkv        -> Zootopia 2 (2025) / Movie
+   Breaking.Bad.S05E14.mkv          -> Breaking Bad / S05 E14
+   Dark\Season 2\04 - Title.mkv     -> Dark / S02 E04
+   The.Office.2005.2x03.mp4         -> The Office / S02 E03
+
+Reelink reads the filename through PotPlayer's Windows messages and falls
+back to its title bar. It does not inspect video frames. For ambiguous
+titles include the movie release year or the series premiere year. Episode-
+only names default to season one without a season folder. Multi-episode
+files use the first episode. Season folders work when the full path is
+available. If the title is wrong, click Edit title in the preview. You can
+also paste a direct public HTTPS cover link. Never use private or signed
+links. Use detection restores the original match. Changes apply to the
+current video until playback stops or the file changes.
+
+PRIVACY AND ARTWORK
+
+The dashboard runs on 127.0.0.1. Do not share its launch link. Settings
+are in %LOCALAPPDATA%\Reelink. There is no saved watch history in Reelink.
+When sharing with online lookup enabled, parsed movie or show titles and
+episode queries go to the catalog providers. Artwork loads remotely. Discord
+receives the display text, optional artwork URL and optional timestamps.
+Video files and full paths are never uploaded. Turning off online lookup
+leaves filename detection and manually entered covers available.
+
+A personal file can be mistaken for a movie. With default settings, a
+parsed title may appear before a match is found. Use Only share matched
+titles for stricter filtering. With that switch on and online lookup off,
+only manually corrected titles are shared. Turn off sharing before opening
+private files. Hiding paused videos clears the activity on pause. Otherwise,
+Reelink shows Paused without running timestamps.
+
+TROUBLESHOOTING
+
+- Use current PotPlayer and Discord desktop under the same Windows user
+  with the same privileges. If no video is detected, show the filename in
+  PotPlayer's window title. Audio files and raw stream URLs are excluded
+  when recognizable. For multiple players the first playing window wins.
+- Confirm the Application ID and Discord activity privacy settings. If an
+  extra PotPlayer entry appears, disable native detection of that entry in
+  Discord's Registered Games. Check your profile while online.
+- Discord controls the displayed styling, caching and progress bar. The
+  dashboard is an approximation. Both playback times must be available.
+  Timestamps assume 1x playback and resync on seeks. Updates are throttled.
+- Missing artwork can mean an unavailable service, an unmatched title or a
+  rejected URL. Edit the title, year or artwork, or use filename-only mode.
+- If the first download fails, use a writable location and check access to
+  python.org. With a recent installed CPython (3.10 or newer), open a
+  terminal inside this folder and run the following command instead.
+      py -3 app\app.py
+  The optional startup shortcut uses Start.cmd with --quiet.
+- To uninstall, remove startup if enabled, quit Reelink, then delete the
+  extracted folder and %LOCALAPPDATA%\Reelink. You can remove your
+  application separately in the Discord Developer Portal.
+
+SOURCE AND TESTS
+
+The app folder contains the source and offline tests. With installed Python
+run the following inside app to simulate the Windows and catalog services.
+      py -3 -m unittest discover -v
+The optional dashboard logic test uses Node.js with no third-party modules.
+      node checkpanel.cjs
+
+Automatic play/pause icons by Twitter and other contributors, unmodified.
+https://github.com/twitter/twemoji   https://creativecommons.org/licenses/by/4.0/
+Movie metadata via Cinemeta (Stremio)   https://www.stremio.com/
+TV data via TVmaze   https://www.tvmaze.com/   CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Artwork belongs to its respective rights holders.
+PotPlayer message reference
+https://github.com/ld3l/PotPlayerControl/blob/main/InternalSimpleCmd.h
+Discord RPC   https://docs.discord.com/developers/topics/rpc
+Runtime and published SHA-256
+https://www.python.org/downloads/release/python-31411/
+https://www.python.org/downloads/release/python-31312/
+Reelink is an independent utility and is unaffiliated with these services.

@@ -1,0 +1,23 @@
+# Local runtime and downloads
+/runtime/
+/runtime-*/
+/python-*-embed-*.zip
+/reelink-*.zip
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local settings and temporary files
+settings.json
+settings.tmp
+instance.lock
+session.txt
+.env
+.env.*
+*.log
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
