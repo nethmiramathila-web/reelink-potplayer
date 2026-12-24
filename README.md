@@ -1,14 +1,18 @@
+![Reelink, PotPlayer for Discord. A movie card with poster, runtime and progress.](docs/images/reelink.jpg)
+
 # Reelink
 
-Discord Rich Presence for PotPlayer on Windows 10 and 11 (x64).
+**Discord Rich Presence for PotPlayer on Windows 10 and 11 (x64).** [Download the Windows ZIP](https://github.com/nethmiramathila-web/reelink-potplayer/archive/refs/heads/main.zip)
 
 Reelink reads the video title and playback position from PotPlayer, finds optional cover art and episode names, and updates your Discord desktop activity. It runs in the notification area. Use the local dashboard to preview a card, correct a title or stop sharing.
 
-| Playback | Title | Activity |
-| --- | --- | --- |
-| Series | FROM | S02E10 ✦ Once Upon a Time... |
-| Paused | FROM · S02E10 | Paused at 18:24 ✦ 32% |
-| Movie | Zootopia 2 (2025) | Movie ✦ 1h 47m |
+## Playing and paused
+
+| Playing | Paused |
+| --- | --- |
+| ![Tides, season 2 episode 4, with playback progress](docs/images/playing.jpg) | ![Tides paused at 18 minutes and 24 seconds, 32 percent complete](docs/images/paused.jpg) |
+
+*Illustrated previews use fictional titles, original poster art and the optional blue badges. Discord controls the final layout.*
 
 ## Get started
 
